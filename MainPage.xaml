@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ShareTrader.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ShareTrader">
+
+    <Grid RowDefinitions="Auto,*"
+          ColumnDefinitions="*">
+
+        <!-- ====================================================== -->
+        <!-- Toolbar -->
+        <!-- ====================================================== -->
+
+        <HorizontalStackLayout
+            Grid.Row="0"
+            Padding="10"
+            Spacing="10"
+            BackgroundColor="#F0F0F0">
+
+            <Button
+                x:Name="btnAddCompany"
+                Text="Add Company"
+                WidthRequest="140"
+                Clicked="btnAddCompany_Clicked"/>
+
+            <Button
+                x:Name="btnBuySell"
+                Text="Buy / Sell"
+                WidthRequest="120"
+                Clicked="btnBuySell_Clicked"/>
+
+            <Button
+                x:Name="btnFunctions"
+                Text="Functions"
+                WidthRequest="120"
+                Clicked="btnFunctions_Clicked"/>
+
+        </HorizontalStackLayout>
+
+        <!-- ====================================================== -->
+        <!-- Main Window -->
+        <!-- ====================================================== -->
+
+        <Grid
+            Grid.Row="1"
+            Padding="10"
+            ColumnDefinitions="350,*"
+            RowDefinitions="*">
+
+            <!-- ====================================== -->
+            <!-- Portfolio -->
+            <!-- ====================================== -->
+
+            <Frame
+                Grid.Column="0"
+                Padding="5"
+                BorderColor="Gray">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Portfolio"
+                        FontSize="20"
+                        FontAttributes="Bold"/>
+
+                    <CollectionView
+                        x:Name="cvPortfolio"
+                        SelectionMode="Single">
+
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Frame Margin="2">
+
+                                    <VerticalStackLayout>
+
+                                        <Label
+                                            Text="{Binding Company}"
+                                            FontAttributes="Bold"/>
+
+                                        <Label
+                                            Text="{Binding Price}"/>
+
+                                    </VerticalStackLayout>
+
+                                </Frame>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- ====================================== -->
+            <!-- Analysis -->
+            <!-- ====================================== -->
+
+            <Frame
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Padding="10"
+                BorderColor="Gray">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Company Analysis"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
+
+                    <Label
+                        x:Name="lblCompany"
+                        Text="Company :"/>
+
+                    <Label
+                        x:Name="lblPrice"
+                        Text="Price :"/>
+
+                    <Label
+                        x:Name="lblTrend"
+                        Text="Trend :"/>
+
+                    <Label
+                        x:Name="lblSignal"
+                        Text="Signal :"/>
+
+                    <Label
+                        x:Name="lblConfidence"
+                        Text="Confidence :"/>
+
+                    <Editor
+                        x:Name="txtAnalysis"
+                        HeightRequest="250"
+                        AutoSize="TextChanges"
+                        IsReadOnly="True"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
